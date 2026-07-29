@@ -1,0 +1,115 @@
+/**
+ * 双语翻译 - 内容样式
+ * 
+ * 这些样式会通过 manifest.json 的 content_scripts.css 注入到页面中
+ * 额外的动态样式在 content_script.js 中通过 injectStyles() 注入
+ */
+
+/* ===== 段落双语翻译 ===== */
+.bt-translation {
+  font-size: inherit;
+  line-height: inherit;
+  color: #4a5568;
+  padding: 2px 0;
+  margin: 1px 0;
+  border-left: 3px solid #4285f4;
+  padding-left: 10px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bt-translation.bt-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bt-translation.bt-hover-mode {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.2s, max-height 0.2s;
+}
+
+.bt-translation.bt-hover-mode:hover,
+*:hover > .bt-translation.bt-hover-mode {
+  opacity: 1;
+  max-height: 200px;
+}
+
+/* ===== 鼠标选词浮窗 ===== */
+.bt-selection-popup {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: min(450px, 80vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  animation: bt-fadeIn 0.2s ease-out;
+}
+
+.bt-popup-original {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.bt-popup-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 6px 0;
+}
+
+.bt-popup-translation {
+  color: #1a202c;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* ===== 全页翻译进度条 ===== */
+#bt-fullpage-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483646;
+  background: #4285f4;
+  color: white;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: bt-slideDown 0.3s ease-out;
+}
+
+/* ===== 动画 ===== */
+@keyframes bt-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bt-slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

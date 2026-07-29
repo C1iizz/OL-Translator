@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双语翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1 class="popup-title">🌐 双语翻译</h1>
+    </header>
+
+    <!-- 主开关 -->
+    <div class="main-toggle">
+      <label class="toggle-row">
+        <span class="toggle-label">翻译开关</span>
+        <input type="checkbox" id="translateToggle" class="toggle-input">
+        <span class="toggle-switch"></span>
+      </label>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="quick-actions">
+      <button id="translatePageBtn" class="action-btn" title="翻译整个页面">
+        <span class="action-icon">📄</span>
+        <span class="action-text">全页翻译</span>
+      </button>
+      <button id="toggleBilingualBtn" class="action-btn" title="切换显示模式">
+        <span class="action-icon">🔄</span>
+        <span class="action-text">切换模式</span>
+      </button>
+      <button id="openSettingsBtn" class="action-btn" title="打开设置">
+        <span class="action-icon">⚙️</span>
+        <span class="action-text">设置</span>
+      </button>
+    </div>
+
+    <!-- 当前模式 -->
+    <div class="mode-indicator">
+      <span class="mode-label">当前模式：</span>
+      <span id="modeText" class="mode-text">段落双语</span>
+    </div>
+
+    <!-- 状态信息 -->
+    <div class="status-info">
+      <div class="info-row">
+        <span class="info-key">API 状态</span>
+        <span id="apiStatus" class="info-value warning">未配置</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">模型</span>
+        <span id="modelName" class="info-value">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">目标语言</span>
+        <span id="targetLang" class="info-value">中文</span>
+      </div>
+    </div>
+
+    <!-- 底部操作 -->
+    <div class="popup-footer">
+      <button id="clearCacheBtn" class="footer-btn">清除缓存</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

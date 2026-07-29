@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双语翻译 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>⚡ 双语翻译设置</h1>
+      <p class="subtitle">配置大模型 API 和翻译偏好</p>
+    </header>
+
+    <div class="status-bar" id="statusBar"></div>
+
+    <!-- API 配置 -->
+    <section class="config-section">
+      <h2 class="section-title">
+        <span class="section-icon">🔌</span>
+        API 配置
+      </h2>
+      <div class="section-desc">支持所有兼容 OpenAI API 格式的服务（DeepSeek、通义千问、Groq 等）</div>
+
+      <div class="preset-card">
+        <label class="field-label">快速选择服务商</label>
+        <select id="presetSelect" class="form-select">
+          <option value="">-- 选择预设 --</option>
+          <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+          <option value="openai">OpenAI (api.openai.com)</option>
+          <option value="qwen">通义千问 (dashscope.aliyuncs.com)</option>
+          <option value="groq">Groq (api.groq.com)</option>
+          <option value="siliconflow">SiliconFlow (api.siliconflow.cn)</option>
+          <option value="custom">自定义</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="apiEndpoint">API 端点地址</label>
+        <input type="url" id="apiEndpoint" class="form-input" 
+               placeholder="https://api.deepseek.com/v1/chat/completions">
+        <span class="field-hint">OpenAI 兼容的聊天补全 API 地址</span>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="apiKey">API Key</label>
+        <div class="input-with-toggle">
+          <input type="password" id="apiKey" class="form-input" 
+                 placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+          <button id="toggleKeyBtn" class="toggle-btn" title="显示/隐藏">👁️</button>
+        </div>
+        <span class="field-hint">API Key 仅存储在本地浏览器中</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label class="field-label" for="model">模型名称</label>
+          <input type="text" id="model" class="form-input" 
+                 placeholder="deepseek-chat">
+          <span class="field-hint">例如：deepseek-chat, gpt-4o-mini, qwen-plus</span>
+        </div>
+        <div class="form-group flex-1">
+          <label class="field-label" for="temperature">Temperature</label>
+          <div class="range-group">
+            <input type="range" id="temperature" class="form-range" min="0" max="2" step="0.1" value="0.3">
+            <span id="temperatureValue" class="range-value">0.3</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="testConnectionBtn" class="btn btn-secondary">
+        🔗 测试连接
+      </button>
+    </section>
+
+    <!-- 翻译设置 -->
+    <section class="config-section">
+      <h2 class="section-title">
+        <span class="section-icon">🌐</span>
+        翻译设置
+      </h2>
+
+      <div class="form-group">
+        <label class="field-label" for="targetLang">目标语言</label>
+        <select id="targetLang" class="form-select">
+          <option value="中文">中文</option>
+          <option value="英文">英文</option>
+          <option value="日语">日语</option>
+          <option value="韩语">韩语</option>
+          <option value="法语">法语</option>
+          <option value="德语">德语</option>
+          <option value="西班牙语">西班牙语</option>
+          <option value="俄语">俄语</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="translationStyle">翻译风格说明</label>
+        <textarea id="translationStyle" class="form-textarea" rows="3"
+                  placeholder="精准翻译，符合中文表达习惯，保留原文专业术语"></textarea>
+        <span class="field-hint">描述你希望的翻译风格，会注入到 AI 的系统提示词中</span>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="useSystemPrompt" checked>
+          <span>启用自定义翻译提示词（将上面的风格说明注入 AI 提示词）</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="maxTokens">最大 Token 数</label>
+        <select id="maxTokens" class="form-select">
+          <option value="1024">1024</option>
+          <option value="2048">2048</option>
+          <option value="4096" selected>4096</option>
+          <option value="8192">8192</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 翻译模式 -->
+    <section class="config-section">
+      <h2 class="section-title">
+        <span class="section-icon">🎯</span>
+        功能开关
+      </h2>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="translateEnabled" checked>
+          <span>启用翻译（全局开关）</span>
+        </label>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="fullPageEnabled">
+          <span>启用全页翻译模式</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="bilingualMode">双语显示模式</label>
+        <select id="bilingualMode" class="form-select">
+          <option value="paragraph">段落双语（原文下方显示译文）</option>
+          <option value="hover">悬停显示（鼠标悬停才显示译文）</option>
+          <option value="full">仅译文（只显示翻译后的内容）</option>
+        </select>
+      </div>
+
+      <div class="settings-actions">
+        <button id="clearCacheBtn" class="btn btn-danger">🗑️ 清除翻译缓存</button>
+      </div>
+    </section>
+
+    <!-- 保存按钮 -->
+    <div class="save-bar">
+      <button id="saveBtn" class="btn btn-primary">💾 保存设置</button>
+      <span id="saveIndicator" class="save-indicator"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "双语翻译 - Bilingual Translator",
+  "version": "1.0.0",
+  "description": "段落双语翻译、鼠标选词翻译、AI大模型驱动的智能网页翻译工具",
+  "author": "Bilingual Translator",
+  "minimum_chrome_version": "105",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "css": ["content_styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "match_about_blank": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "双语翻译",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-translation": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "MacCtrl+T"
+      },
+      "description": "切换翻译开关"
+    },
+    "toggle-bilingual": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "MacCtrl+B"
+      },
+      "description": "切换双语显示模式"
+    },
+    "translate-full-page": {
+      "suggested_key": {
+        "default": "Alt+F",
+        "mac": "MacCtrl+F"
+      },
+      "description": "全页翻译"
+    }
+  }
+}
